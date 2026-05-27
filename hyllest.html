@@ -214,17 +214,23 @@
         }
 
         .member-avatar {
-            width: 140px;
-            height: 140px;
+            width: 160px;
+            height: 160px;
             margin: 0 auto 1.5rem;
             border-radius: 50%;
             background: linear-gradient(135deg, rgba(255,51,102,0.3), rgba(255,215,0,0.3));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
             border: 3px solid var(--primary);
             position: relative;
+            overflow: hidden;
+        }
+
+        .member-avatar svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .member-card:nth-child(2) .member-avatar {
@@ -235,6 +241,11 @@
         .member-card:nth-child(3) .member-avatar {
             border-color: var(--accent);
             background: linear-gradient(135deg, rgba(0,255,179,0.3), rgba(255,51,102,0.3));
+        }
+
+        .member-card:nth-child(4) .member-avatar {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255,51,102,0.3), rgba(0,255,179,0.3));
         }
 
         .member-name {
@@ -458,6 +469,22 @@
             position: relative;
         }
 
+        .stine-portrait {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,255,179,0.3);
+        }
+
+        .stine-portrait svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         .stine-badge {
             display: inline-block;
             padding: 0.4rem 1.2rem;
@@ -606,7 +633,45 @@
 
         <div class="members-grid">
             <div class="member-card">
-                <div class="member-avatar">🎺</div>
+                <div class="member-avatar">
+                    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-thomas" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FF3366" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#FFD700" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="160" height="160" fill="url(#bg-thomas)"/>
+                        <!-- Hair (afro/curly) -->
+                        <circle cx="80" cy="55" r="34" fill="#1a1a1a"/>
+                        <circle cx="60" cy="48" r="14" fill="#1a1a1a"/>
+                        <circle cx="100" cy="48" r="14" fill="#1a1a1a"/>
+                        <circle cx="80" cy="38" r="12" fill="#1a1a1a"/>
+                        <!-- Face -->
+                        <ellipse cx="80" cy="70" rx="26" ry="30" fill="#d4a574"/>
+                        <!-- Eyes (closed, blowing) -->
+                        <path d="M 65 65 Q 70 62 75 65" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M 85 65 Q 90 62 95 65" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Cheeks (puffed) -->
+                        <ellipse cx="62" cy="80" rx="8" ry="6" fill="#c08555" opacity="0.5"/>
+                        <ellipse cx="98" cy="80" rx="8" ry="6" fill="#c08555" opacity="0.5"/>
+                        <!-- Mouth on trumpet -->
+                        <circle cx="80" cy="90" r="5" fill="#1a1a1a"/>
+                        <!-- Trumpet -->
+                        <rect x="78" y="88" width="35" height="6" fill="#FFD700" rx="2"/>
+                        <circle cx="120" cy="91" r="14" fill="none" stroke="#FFD700" stroke-width="6"/>
+                        <circle cx="120" cy="91" r="9" fill="#FF3366" opacity="0.4"/>
+                        <!-- Trumpet valves -->
+                        <rect x="92" y="84" width="3" height="5" fill="#FFD700"/>
+                        <rect x="97" y="84" width="3" height="5" fill="#FFD700"/>
+                        <rect x="102" y="84" width="3" height="5" fill="#FFD700"/>
+                        <!-- Body/shirt -->
+                        <path d="M 50 130 Q 50 105 80 105 Q 110 105 110 130 L 110 160 L 50 160 Z" fill="#FF3366"/>
+                        <!-- Music notes -->
+                        <text x="135" y="50" fill="#FFD700" font-size="14" font-family="Antonio, sans-serif">♪</text>
+                        <text x="25" y="65" fill="#FF3366" font-size="14" font-family="Antonio, sans-serif">♫</text>
+                    </svg>
+                </div>
                 <h3 class="member-name">Thomas Andre</h3>
                 <div class="member-role">Trompet &middot; Frontblås</div>
                 <p class="member-bio">
@@ -617,7 +682,40 @@
             </div>
 
             <div class="member-card">
-                <div class="member-avatar">🎸</div>
+                <div class="member-avatar">
+                    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-odd" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFD700" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#00FFB3" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="160" height="160" fill="url(#bg-odd)"/>
+                        <!-- Long flowing hair -->
+                        <path d="M 45 40 Q 35 80 45 120 L 55 110 Q 50 75 60 50 Z" fill="#3d2817"/>
+                        <path d="M 115 40 Q 125 80 115 120 L 105 110 Q 110 75 100 50 Z" fill="#3d2817"/>
+                        <ellipse cx="80" cy="45" rx="32" ry="25" fill="#3d2817"/>
+                        <!-- Headband -->
+                        <rect x="48" y="55" width="64" height="6" fill="#FF3366"/>
+                        <!-- Face -->
+                        <ellipse cx="80" cy="75" rx="26" ry="30" fill="#e8b894"/>
+                        <!-- Sunglasses -->
+                        <rect x="55" y="68" width="50" height="14" fill="#1a1a1a" rx="3"/>
+                        <rect x="55" y="72" width="20" height="2" fill="#FF3366" opacity="0.6"/>
+                        <rect x="85" y="72" width="20" height="2" fill="#FF3366" opacity="0.6"/>
+                        <!-- Mustache -->
+                        <path d="M 68 92 Q 80 88 92 92 Q 88 94 80 92 Q 72 94 68 92" fill="#3d2817"/>
+                        <!-- Smile -->
+                        <path d="M 72 99 Q 80 104 88 99" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Guitar body -->
+                        <ellipse cx="115" cy="135" rx="22" ry="18" fill="#8B4513"/>
+                        <ellipse cx="115" cy="135" rx="6" ry="5" fill="#1a1a1a"/>
+                        <!-- Guitar neck -->
+                        <rect x="50" y="120" width="60" height="8" fill="#3d2817" transform="rotate(-15 80 124)"/>
+                        <!-- Body/shirt -->
+                        <path d="M 50 130 Q 50 105 80 105 Q 110 105 110 130 L 110 160 L 50 160 Z" fill="#FFD700"/>
+                    </svg>
+                </div>
                 <h3 class="member-name">Odd Georg</h3>
                 <div class="member-role">Gitar &middot; Riffmester</div>
                 <p class="member-bio">
@@ -628,7 +726,42 @@
             </div>
 
             <div class="member-card">
-                <div class="member-avatar">🥁</div>
+                <div class="member-avatar">
+                    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-rune" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00FFB3" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#FF3366" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="160" height="160" fill="url(#bg-rune)"/>
+                        <!-- Drumsticks (crossed behind) -->
+                        <rect x="20" y="20" width="6" height="60" fill="#d4a574" transform="rotate(-30 23 50)"/>
+                        <rect x="134" y="20" width="6" height="60" fill="#d4a574" transform="rotate(30 137 50)"/>
+                        <circle cx="32" cy="14" r="6" fill="#d4a574"/>
+                        <circle cx="128" cy="14" r="6" fill="#d4a574"/>
+                        <!-- Short spiky hair -->
+                        <path d="M 52 45 L 56 30 L 60 42 L 65 25 L 70 40 L 75 28 L 80 38 L 85 28 L 90 40 L 95 25 L 100 42 L 104 30 L 108 45 Z" fill="#5c3a1f"/>
+                        <!-- Face -->
+                        <ellipse cx="80" cy="70" rx="28" ry="32" fill="#d4a574"/>
+                        <!-- Eyes (focused) -->
+                        <ellipse cx="68" cy="70" rx="3" ry="4" fill="#1a1a1a"/>
+                        <ellipse cx="92" cy="70" rx="3" ry="4" fill="#1a1a1a"/>
+                        <!-- Eyebrows (intense) -->
+                        <path d="M 62 62 L 74 65" stroke="#5c3a1f" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 86 65 L 98 62" stroke="#5c3a1f" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Beard (short) -->
+                        <path d="M 60 92 Q 80 105 100 92 Q 95 100 80 102 Q 65 100 60 92" fill="#5c3a1f"/>
+                        <!-- Mouth (grin) -->
+                        <path d="M 70 92 Q 80 98 90 92" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Body/shirt with drum -->
+                        <path d="M 45 130 Q 45 105 80 105 Q 115 105 115 130 L 115 160 L 45 160 Z" fill="#00FFB3"/>
+                        <!-- Drum in front -->
+                        <ellipse cx="80" cy="142" rx="22" ry="8" fill="#1a1a1a"/>
+                        <rect x="58" y="135" width="44" height="14" fill="#FF3366"/>
+                        <ellipse cx="80" cy="135" rx="22" ry="6" fill="#ffffff" opacity="0.9"/>
+                    </svg>
+                </div>
                 <h3 class="member-name">Rune</h3>
                 <div class="member-role">Trommer &middot; Pulsen</div>
                 <p class="member-bio">
@@ -639,7 +772,43 @@
             </div>
 
             <div class="member-card">
-                <div class="member-avatar">🎻</div>
+                <div class="member-avatar">
+                    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-lasse" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FF3366" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#00FFB3" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="160" height="160" fill="url(#bg-lasse)"/>
+                        <!-- Beanie/lue -->
+                        <path d="M 48 55 Q 48 28 80 28 Q 112 28 112 55 L 112 60 L 48 60 Z" fill="#FF3366"/>
+                        <rect x="46" y="58" width="68" height="8" fill="#1a1a1a"/>
+                        <circle cx="80" cy="26" r="6" fill="#FFD700"/>
+                        <!-- Face -->
+                        <ellipse cx="80" cy="80" rx="28" ry="32" fill="#e8b894"/>
+                        <!-- Hair sides -->
+                        <path d="M 52 70 Q 50 85 55 95" stroke="#d4a574" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M 108 70 Q 110 85 105 95" stroke="#d4a574" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <!-- Eyes (chill) -->
+                        <path d="M 64 78 Q 70 75 76 78" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <path d="M 84 78 Q 90 75 96 78" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Full beard -->
+                        <path d="M 55 95 Q 55 115 80 120 Q 105 115 105 95 Q 100 105 80 108 Q 60 105 55 95" fill="#a87648"/>
+                        <!-- Mustache -->
+                        <path d="M 65 93 Q 72 91 80 93 Q 88 91 95 93 Q 88 96 80 94 Q 72 96 65 93" fill="#8b5e35"/>
+                        <!-- Body/shirt -->
+                        <path d="M 45 130 Q 45 110 80 110 Q 115 110 115 130 L 115 160 L 45 160 Z" fill="#FF3366"/>
+                        <!-- Bass guitar body -->
+                        <ellipse cx="40" cy="145" rx="18" ry="14" fill="#3d2817"/>
+                        <circle cx="40" cy="145" r="4" fill="#1a1a1a"/>
+                        <!-- Bass neck -->
+                        <rect x="55" y="120" width="70" height="6" fill="#1a1a1a" transform="rotate(20 80 124)"/>
+                        <!-- Strings -->
+                        <line x1="58" y1="118" x2="125" y2="142" stroke="#FFD700" stroke-width="1" opacity="0.7"/>
+                        <line x1="58" y1="121" x2="125" y2="145" stroke="#FFD700" stroke-width="1" opacity="0.7"/>
+                    </svg>
+                </div>
                 <h3 class="member-name">Lasse Ragnar</h3>
                 <div class="member-role">Bass &middot; Bunnplata</div>
                 <p class="member-bio">
@@ -755,6 +924,46 @@
         </div>
 
         <div class="stine-box">
+            <div class="stine-portrait">
+                <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg-stine" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00FFB3" stop-opacity="0.3"/>
+                            <stop offset="50%" stop-color="#FFD700" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#FF3366" stop-opacity="0.3"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="180" height="180" fill="url(#bg-stine)"/>
+                    <!-- Crown -->
+                    <path d="M 60 35 L 70 18 L 80 30 L 90 14 L 100 30 L 110 18 L 120 35 L 120 42 L 60 42 Z" fill="#FFD700" stroke="#FF3366" stroke-width="2"/>
+                    <circle cx="70" cy="22" r="3" fill="#FF3366"/>
+                    <circle cx="90" cy="18" r="3" fill="#00FFB3"/>
+                    <circle cx="110" cy="22" r="3" fill="#FF3366"/>
+                    <!-- Long wavy hair -->
+                    <path d="M 50 50 Q 38 90 50 130 Q 55 100 60 70 Z" fill="#d4870c"/>
+                    <path d="M 130 50 Q 142 90 130 130 Q 125 100 120 70 Z" fill="#d4870c"/>
+                    <ellipse cx="90" cy="55" rx="36" ry="22" fill="#d4870c"/>
+                    <!-- Face -->
+                    <ellipse cx="90" cy="90" rx="32" ry="36" fill="#f0c8a0"/>
+                    <!-- Hearts as eyes -->
+                    <path d="M 72 85 L 67 80 Q 62 75 67 70 Q 72 70 72 75 Q 72 70 77 70 Q 82 75 77 80 Z" fill="#FF3366"/>
+                    <path d="M 108 85 L 103 80 Q 98 75 103 70 Q 108 70 108 75 Q 108 70 113 70 Q 118 75 113 80 Z" fill="#FF3366"/>
+                    <!-- Rosy cheeks -->
+                    <circle cx="68" cy="100" r="7" fill="#FF3366" opacity="0.4"/>
+                    <circle cx="112" cy="100" r="7" fill="#FF3366" opacity="0.4"/>
+                    <!-- Big smile -->
+                    <path d="M 72 108 Q 90 122 108 108 Q 100 118 90 118 Q 80 118 72 108" fill="#FF3366"/>
+                    <path d="M 75 110 Q 90 116 105 110" stroke="#ffffff" stroke-width="2" fill="none"/>
+                    <!-- Body/shirt with band logo -->
+                    <path d="M 50 150 Q 50 125 90 125 Q 130 125 130 150 L 130 180 L 50 180 Z" fill="#FF3366"/>
+                    <text x="90" y="158" fill="#FFD700" font-size="11" font-family="Antonio, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="2">GOD NOK</text>
+                    <!-- Hearts floating around -->
+                    <text x="15" y="35" fill="#FF3366" font-size="16">♥</text>
+                    <text x="155" y="40" fill="#00FFB3" font-size="14">♥</text>
+                    <text x="20" y="100" fill="#FFD700" font-size="12">♥</text>
+                    <text x="155" y="105" fill="#FF3366" font-size="16">♥</text>
+                </svg>
+            </div>
             <span class="stine-badge">P.S.</span>
             <h2 class="stine-name">Stine</h2>
             <div class="stine-role">Bandets &aelig;resmedlem</div>
