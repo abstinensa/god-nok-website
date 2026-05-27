@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyllest - GOD NOK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #FF3366;
+            --secondary: #FFD700;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --gray: #1a1a1a;
+            --accent: #00FFB3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        nav {
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: 'Antonio', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* ===== HERO ===== */
+        .tribute-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,51,102,0.18), transparent 60%),
+                radial-gradient(circle at 80% 70%, rgba(255,215,0,0.15), transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(0,255,179,0.08), transparent 70%),
+                var(--dark);
+        }
+
+        .tribute-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+            pointer-events: none;
+        }
+
+        .tribute-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+        }
+
+        .tribute-eyebrow {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.5em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .tribute-title {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255,51,102,0.25));
+        }
+
+        .tribute-names {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            letter-spacing: 0.1em;
+            color: var(--light);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .tribute-names span {
+            color: var(--primary);
+        }
+
+        .tribute-subtitle {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.75);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            padding: 5rem 4rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .section-lead {
+            text-align: center;
+            color: rgba(255,255,255,0.65);
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto 4rem;
+            line-height: 1.7;
+        }
+
+        /* ===== MEMBER CARDS ===== */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .member-card {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.1);
+            padding: 3rem 2.5rem;
+            transition: all 0.4s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,51,102,0.08), transparent);
+            transition: left 0.6s;
+        }
+
+        .member-card:hover::before {
+            left: 100%;
+        }
+
+        .member-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255,51,102,0.25);
+        }
+
+        .member-avatar {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,51,102,0.3), rgba(255,215,0,0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .member-card:nth-child(2) .member-avatar {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(0,255,179,0.3));
+        }
+
+        .member-card:nth-child(3) .member-avatar {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0,255,179,0.3), rgba(255,51,102,0.3));
+        }
+
+        .member-name {
+            font-family: 'Antonio', sans-serif;
+            font-size: 2.4rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .member-role {
+            font-size: 1rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .member-card:nth-child(2) .member-role {
+            color: var(--secondary);
+        }
+
+        .member-card:nth-child(3) .member-role {
+            color: var(--accent);
+        }
+
+        .member-bio {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* ===== QUOTE ===== */
+        .tribute-quote {
+            margin: 5rem auto;
+            padding: 4rem 3rem;
+            max-width: 900px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,51,102,0.05), rgba(255,215,0,0.05));
+            border-left: 4px solid var(--primary);
+            border-right: 4px solid var(--secondary);
+            position: relative;
+        }
+
+        .tribute-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-family: 'Antonio', sans-serif;
+            font-size: 10rem;
+            line-height: 1;
+            color: var(--primary);
+            opacity: 0.5;
+        }
+
+        .tribute-quote p {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.4rem);
+            line-height: 1.4;
+            color: var(--light);
+            letter-spacing: 0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .tribute-quote cite {
+            font-style: normal;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            max-width: 900px;
+            margin: 5rem auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 2rem 0;
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .timeline-marker {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto;
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 0 3px var(--primary), 0 0 20px rgba(255,51,102,0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            background: var(--secondary);
+            box-shadow: 0 0 0 3px var(--secondary), 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .timeline-item:nth-child(3n) .timeline-marker {
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(0,255,179,0.5);
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--primary);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 3;
+        }
+
+        .timeline-year {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            color: var(--secondary);
+        }
+
+        .timeline-item:nth-child(3n) .timeline-year {
+            color: var(--accent);
+        }
+
+        .timeline-event {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+        }
+
+        /* ===== TRIBUTE TEXT ===== */
+        .tribute-message {
+            max-width: 850px;
+            margin: 5rem auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .tribute-message p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1.8rem;
+        }
+
+        .tribute-message p strong {
+            color: var(--primary);
+        }
+
+        /* ===== SIGNATURE ===== */
+        .signature {
+            text-align: center;
+            margin: 5rem auto 2rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .signature-text {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 0.1em;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .signature-sub {
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* ===== STINE BOX ===== */
+        .stine-box {
+            max-width: 900px;
+            margin: 5rem auto;
+            padding: 3rem 2.5rem;
+            background: linear-gradient(135deg, rgba(255,51,102,0.12), rgba(0,255,179,0.08));
+            border: 2px dashed var(--accent);
+            text-align: center;
+            position: relative;
+        }
+
+        .stine-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: var(--accent);
+            color: var(--dark);
+            font-family: 'Antonio', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stine-name {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .stine-role {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.9rem;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stine-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.85);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .stine-hearts {
+            font-size: 2rem;
+            letter-spacing: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: var(--dark);
+            padding: 3rem 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.4);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 1.5rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .tribute-hero {
+                padding: 4rem 1.5rem 3rem;
+            }
+
+            .content {
+                padding: 3rem 1.5rem;
+            }
+
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tribute-quote {
+                padding: 3rem 1.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 50px 1fr;
+                gap: 1rem;
+            }
+
+            .timeline-marker {
+                grid-column: 1;
+                margin: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 2;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">GOD NOK</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="shows.html">Shows</a></li>
+            <li><a href="rates.html">Renter</a></li>
+            <li><a href="pokemon.html">Pok&eacute;mon</a></li>
+            <li><a href="hyllest.html" class="active">Hyllest</a></li>
+        </ul>
+    </nav>
+
+    <section class="tribute-hero">
+        <div class="tribute-hero-content">
+            <div class="tribute-eyebrow">En hyllest til bandet</div>
+            <h1 class="tribute-title">Gutta i<br>God Nok</h1>
+            <p class="tribute-names">
+                <span>Thomas Andre</span> &middot; <span>Odd Georg</span> &middot; <span>Rune</span> &middot; <span>Lasse Ragnar</span>
+            </p>
+            <p class="tribute-subtitle">
+                Fire sjeler, &eacute;n lyd. Dette er en hyllest til gutta som gir oss god KOK
+                &mdash; med r&aring; energi, ekte vennskap og et eviggr&oslash;nt drive som setter
+                standarden for hva God Nok skal v&aelig;re.
+            </p>
+        </div>
+    </section>
+
+    <div class="content">
+        <h2 class="section-header">Fire Legender</h2>
+        <p class="section-lead">
+            De er fundamentet, motoren og hjertet i bandet. Hver med sin egen signatur,
+            sammen en un&oslash;dvendig god kombinasjon.
+        </p>
+
+        <div class="members-grid">
+            <div class="member-card">
+                <div class="member-avatar">🎺</div>
+                <h3 class="member-name">Thomas Andre</h3>
+                <div class="member-role">Trompet &middot; Frontblås</div>
+                <p class="member-bio">
+                    Mannen med trompeten som l&oslash;fter taket av lokalet. Thomas Andre legger
+                    fanfaren over l&aring;tene og gir God Nok den umiskjennelige messingklangen
+                    som f&aring;r publikum til &aring; reise seg.
+                </p>
+            </div>
+
+            <div class="member-card">
+                <div class="member-avatar">🎸</div>
+                <h3 class="member-name">Odd Georg</h3>
+                <div class="member-role">Gitar &middot; Riffmester</div>
+                <p class="member-bio">
+                    Riffene som river ned veggene. Odd Georg finner den ene tonen ingen andre
+                    h&oslash;rer, og l&oslash;fter l&aring;tene fra greie til uforglemmelige. Stillferdig
+                    p&aring; utsiden, eksplosiv p&aring; scenen.
+                </p>
+            </div>
+
+            <div class="member-card">
+                <div class="member-avatar">🥁</div>
+                <h3 class="member-name">Rune</h3>
+                <div class="member-role">Trommer &middot; Pulsen</div>
+                <p class="member-bio">
+                    Motoren som holder hele greia sammen. Rune sl&aring;r takten s&aring; hardt og s&aring;
+                    presist at det h&oslash;res i veggene &mdash; og f&aring;r selv den stiveste til &aring;
+                    bevege seg n&aring;r han setter i gang.
+                </p>
+            </div>
+
+            <div class="member-card">
+                <div class="member-avatar">🎤</div>
+                <h3 class="member-name">Lasse Ragnar</h3>
+                <div class="member-role">Vokal &middot; Sjelen</div>
+                <p class="member-bio">
+                    Stemmen som b&aelig;rer hver eneste l&aring;t, og sjelen i bandet. Lasse Ragnar er
+                    han som finner ordene, melodien og det lille ekstra som gj&oslash;r at en l&aring;t
+                    blir hengende i hodet i flere dager.
+                </p>
+            </div>
+        </div>
+
+        <div class="tribute-quote">
+            <p>God Nok er ikke bare navnet p&aring; bandet &mdash; det er filosofien.<br>
+            Og disse fire gjorde det god nok til &aring; bli stort.</p>
+            <cite>— Til Thomas Andre, Odd Georg, Rune &amp; Lasse Ragnar</cite>
+        </div>
+
+        <h2 class="section-header">Reisen</h2>
+        <p class="section-lead">
+            Fra de f&oslash;rste &oslash;velsene i kjelleren til scenen midt p&aring; Oslo S.
+            En tidslinje gjennom &oslash;yeblikkene som formet bandet.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">F&oslash;rste akkord</div>
+                    <div class="timeline-event">
+                        Odd Thomas, Rune og Lasse Ragnar m&oslash;tes for f&oslash;rste gang &mdash;
+                        og bestemmer seg p&aring; flekken for at dette skulle bli noe stort.
+                    </div>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">F&oslash;rste l&aring;t</div>
+                    <div class="timeline-event">
+                        Det som startet som en jam i &oslash;velokalet ble til den f&oslash;rste l&aring;ta.
+                        Ingen vendte tilbake fra den kvelden.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">F&oslash;rste konsert</div>
+                    <div class="timeline-event">
+                        En liten scene, et st&oslash;rre publikum enn de turte &aring; h&aring;pe p&aring;.
+                        God Nok var i gang &mdash; og det stoppet aldri.
+                    </div>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Cash Flow</div>
+                    <div class="timeline-event">
+                        Singelen som satte navnet p&aring; kartet.
+                        Trommer fra Rune, riff fra Odd Georg, trompet fra Thomas Andre
+                        og vokal fra Lasse Ragnar &mdash; en kombinasjon hele Norge sang med p&aring;.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">Penger Talks EP</div>
+                    <div class="timeline-event">
+                        Fem spor som beviste at dette ikke var et engangstilfelle.
+                        Bandets lyd ble st&oslash;rre, r&aring;ere og enda mer kompromissl&oslash;s.
+                    </div>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Oslo S 2026</div>
+                    <div class="timeline-event">
+                        Den st&oslash;rste konserten s&aring; langt &mdash; utend&oslash;rs, sammen med publikum.
+                        Et &oslash;yeblikk som f&oslash;les som b&aring;de slutten p&aring; et kapittel og starten p&aring; det neste.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tribute-message">
+            <h2 class="section-header">Takk</h2>
+            <p>
+                Til <strong>Thomas Andre</strong> &mdash; for trompeten som l&oslash;fter taket,
+                og for &aring; aldri spare p&aring; pusten.
+            </p>
+            <p>
+                Til <strong>Odd Georg</strong> &mdash; for riffene som setter seg i hodet og blir der,
+                og for &aring; alltid f&oslash;le seg fram til det riktige.
+            </p>
+            <p>
+                Til <strong>Rune</strong> &mdash; for trommene som f&aring;r hele rommet til &aring; bevege seg,
+                og for &aring; v&aelig;re pulsen som aldri svikter.
+            </p>
+            <p>
+                Til <strong>Lasse Ragnar</strong> &mdash; for stemmen som b&aelig;rer alt,
+                og for &aring; v&aelig;re sjelen som limer det hele sammen.
+            </p>
+            <p>
+                Uten dere fire, ingen God Nok. Bare god &mdash; og det er ikke nok.
+            </p>
+        </div>
+
+        <div class="stine-box">
+            <span class="stine-badge">P.S.</span>
+            <h2 class="stine-name">Stine</h2>
+            <div class="stine-role">Bandets &aelig;resmedlem</div>
+            <p class="stine-text">
+                Stine hater &aring; ikke v&aelig;re en del av bandet &mdash; og det skj&oslash;nner vi godt.
+                Hvis det var opp til oss hadde hun st&aring;tt foran med mikrofon, bak med tamburin,
+                og overalt midt i mellom.
+            </p>
+            <p class="stine-text">
+                Hun er den st&oslash;rste fanen, den hardeste kritikeren og den varmeste heiagjengen
+                p&aring; &eacute;n og samme tid. God Nok er litt bedre fordi Stine er der.
+            </p>
+            <div class="stine-hearts">💖 💚 💛</div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-text">GOD NOK GIR GOD KOK</div>
+            <div class="signature-sub">Thomas Andre &middot; Odd Georg &middot; Rune &middot; Lasse Ragnar</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 God Nok. Med kj&aelig;rlighet til bandet.</p>
+    </footer>
+</body>
+</html>
