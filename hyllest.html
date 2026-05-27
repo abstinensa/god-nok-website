@@ -447,6 +447,65 @@
             font-size: 0.9rem;
         }
 
+        /* ===== STINE BOX ===== */
+        .stine-box {
+            max-width: 900px;
+            margin: 5rem auto;
+            padding: 3rem 2.5rem;
+            background: linear-gradient(135deg, rgba(255,51,102,0.12), rgba(0,255,179,0.08));
+            border: 2px dashed var(--accent);
+            text-align: center;
+            position: relative;
+        }
+
+        .stine-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: var(--accent);
+            color: var(--dark);
+            font-family: 'Antonio', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stine-name {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .stine-role {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.9rem;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stine-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.85);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .stine-hearts {
+            font-size: 2rem;
+            letter-spacing: 0.5rem;
+            margin-top: 1rem;
+        }
+
         footer {
             background: var(--dark);
             padding: 3rem 4rem;
@@ -526,64 +585,75 @@
     <section class="tribute-hero">
         <div class="tribute-hero-content">
             <div class="tribute-eyebrow">En hyllest til bandet</div>
-            <h1 class="tribute-title">Odd Thomas<br>&amp; Brødrene</h1>
+            <h1 class="tribute-title">Gutta i<br>God Nok</h1>
             <p class="tribute-names">
-                <span>Odd Thomas</span> &middot; <span>Rune</span> &middot; <span>Lasse Ragnar</span>
+                <span>Thomas Andre</span> &middot; <span>Odd Georg</span> &middot; <span>Rune</span> &middot; <span>Lasse Ragnar</span>
             </p>
             <p class="tribute-subtitle">
-                Tre sjeler, &eacute;n lyd. Dette er en hyllest til mennene som har gitt oss god KOK
-                gjennom &aring;rene &mdash; med r&aring; energi, ekte vennskap og et eviggr&oslash;nt drive
-                som setter standarden for hva God Nok skal v&aelig;re.
+                Fire sjeler, &eacute;n lyd. Dette er en hyllest til gutta som gir oss god KOK
+                &mdash; med r&aring; energi, ekte vennskap og et eviggr&oslash;nt drive som setter
+                standarden for hva God Nok skal v&aelig;re.
             </p>
         </div>
     </section>
 
     <div class="content">
-        <h2 class="section-header">Tre Legender</h2>
+        <h2 class="section-header">Fire Legender</h2>
         <p class="section-lead">
             De er fundamentet, motoren og hjertet i bandet. Hver med sin egen signatur,
-            sammen et un&oslash;dvendig god kombinasjon.
+            sammen en un&oslash;dvendig god kombinasjon.
         </p>
 
         <div class="members-grid">
             <div class="member-card">
-                <div class="member-avatar">🎤</div>
-                <h3 class="member-name">Odd Thomas</h3>
-                <div class="member-role">Frontmann &middot; Visjon&aelig;r</div>
+                <div class="member-avatar">🎺</div>
+                <h3 class="member-name">Thomas Andre</h3>
+                <div class="member-role">Trompet &middot; Frontblås</div>
                 <p class="member-bio">
-                    Stemmen som setter t&oslash;ffinga p&aring; refrenget og hjernen bak melodiene.
-                    Odd Thomas leder an med karisma, en uforutsigbar scenetilstedev&aelig;relse
-                    og en evne til &aring; finne den linja som henger igjen lenge etter konserten er over.
+                    Mannen med trompeten som l&oslash;fter taket av lokalet. Thomas Andre legger
+                    fanfaren over l&aring;tene og gir God Nok den umiskjennelige messingklangen
+                    som f&aring;r publikum til &aring; reise seg.
                 </p>
             </div>
 
             <div class="member-card">
                 <div class="member-avatar">🎸</div>
-                <h3 class="member-name">Rune</h3>
+                <h3 class="member-name">Odd Georg</h3>
                 <div class="member-role">Gitar &middot; Riffmester</div>
                 <p class="member-bio">
-                    Riffene som river ned veggene. Rune er han som finner den ene tonen ingen andre h&oslash;rer,
-                    og som l&oslash;fter l&aring;tene fra greie til uforglemmelige.
-                    Stillferdig p&aring; utsiden, eksplosiv p&aring; scenen.
+                    Riffene som river ned veggene. Odd Georg finner den ene tonen ingen andre
+                    h&oslash;rer, og l&oslash;fter l&aring;tene fra greie til uforglemmelige. Stillferdig
+                    p&aring; utsiden, eksplosiv p&aring; scenen.
                 </p>
             </div>
 
             <div class="member-card">
                 <div class="member-avatar">🥁</div>
-                <h3 class="member-name">Lasse Ragnar</h3>
-                <div class="member-role">Rytme &middot; Groove</div>
+                <h3 class="member-name">Rune</h3>
+                <div class="member-role">Trommer &middot; Pulsen</div>
                 <p class="member-bio">
-                    Hjertet som banker bak alt. Lasse Ragnar er motoren som holder bandet sammen,
-                    pulsen som f&aring;r publikum til &aring; bevege seg, og mannen som aldri gir slipp p&aring; takten
-                    &mdash; uansett hvor vill l&aring;ta blir.
+                    Motoren som holder hele greia sammen. Rune sl&aring;r takten s&aring; hardt og s&aring;
+                    presist at det h&oslash;res i veggene &mdash; og f&aring;r selv den stiveste til &aring;
+                    bevege seg n&aring;r han setter i gang.
+                </p>
+            </div>
+
+            <div class="member-card">
+                <div class="member-avatar">🎤</div>
+                <h3 class="member-name">Lasse Ragnar</h3>
+                <div class="member-role">Vokal &middot; Sjelen</div>
+                <p class="member-bio">
+                    Stemmen som b&aelig;rer hver eneste l&aring;t, og sjelen i bandet. Lasse Ragnar er
+                    han som finner ordene, melodien og det lille ekstra som gj&oslash;r at en l&aring;t
+                    blir hengende i hodet i flere dager.
                 </p>
             </div>
         </div>
 
         <div class="tribute-quote">
             <p>God Nok er ikke bare navnet p&aring; bandet &mdash; det er filosofien.<br>
-            Og disse tre gjorde det god nok til &aring; bli stort.</p>
-            <cite>— Til Odd Thomas, Rune &amp; Lasse Ragnar</cite>
+            Og disse fire gjorde det god nok til &aring; bli stort.</p>
+            <cite>— Til Thomas Andre, Odd Georg, Rune &amp; Lasse Ragnar</cite>
         </div>
 
         <h2 class="section-header">Reisen</h2>
@@ -632,8 +702,8 @@
                     <div class="timeline-year">Cash Flow</div>
                     <div class="timeline-event">
                         Singelen som satte navnet p&aring; kartet.
-                        Trommer fra Lasse Ragnar, riff fra Rune, og refreng fra Odd Thomas
-                        som hele Norge plutselig sang med p&aring;.
+                        Trommer fra Rune, riff fra Odd Georg, trompet fra Thomas Andre
+                        og vokal fra Lasse Ragnar &mdash; en kombinasjon hele Norge sang med p&aring;.
                     </div>
                 </div>
             </div>
@@ -664,25 +734,45 @@
         <div class="tribute-message">
             <h2 class="section-header">Takk</h2>
             <p>
-                Til <strong>Odd Thomas</strong> &mdash; for stemmen som b&aelig;rer hver eneste l&aring;t,
-                og for &aring; aldri spare p&aring; energien.
+                Til <strong>Thomas Andre</strong> &mdash; for trompeten som l&oslash;fter taket,
+                og for &aring; aldri spare p&aring; pusten.
             </p>
             <p>
-                Til <strong>Rune</strong> &mdash; for riffene som setter seg i hodet og blir der,
+                Til <strong>Odd Georg</strong> &mdash; for riffene som setter seg i hodet og blir der,
                 og for &aring; alltid f&oslash;le seg fram til det riktige.
             </p>
             <p>
-                Til <strong>Lasse Ragnar</strong> &mdash; for groovet som f&aring;r selv den stiveste til &aring; bevege seg,
-                og for &aring; v&aelig;re limet i alt vi gj&oslash;r.
+                Til <strong>Rune</strong> &mdash; for trommene som f&aring;r hele rommet til &aring; bevege seg,
+                og for &aring; v&aelig;re pulsen som aldri svikter.
             </p>
             <p>
-                Uten dere tre, ingen God Nok. Bare god &mdash; og det er ikke nok.
+                Til <strong>Lasse Ragnar</strong> &mdash; for stemmen som b&aelig;rer alt,
+                og for &aring; v&aelig;re sjelen som limer det hele sammen.
             </p>
+            <p>
+                Uten dere fire, ingen God Nok. Bare god &mdash; og det er ikke nok.
+            </p>
+        </div>
+
+        <div class="stine-box">
+            <span class="stine-badge">P.S.</span>
+            <h2 class="stine-name">Stine</h2>
+            <div class="stine-role">Bandets &aelig;resmedlem</div>
+            <p class="stine-text">
+                Stine hater &aring; ikke v&aelig;re en del av bandet &mdash; og det skj&oslash;nner vi godt.
+                Hvis det var opp til oss hadde hun st&aring;tt foran med mikrofon, bak med tamburin,
+                og overalt midt i mellom.
+            </p>
+            <p class="stine-text">
+                Hun er den st&oslash;rste fanen, den hardeste kritikeren og den varmeste heiagjengen
+                p&aring; &eacute;n og samme tid. God Nok er litt bedre fordi Stine er der.
+            </p>
+            <div class="stine-hearts">💖 💚 💛</div>
         </div>
 
         <div class="signature">
             <div class="signature-text">GOD NOK GIR GOD KOK</div>
-            <div class="signature-sub">Odd Thomas &middot; Rune &middot; Lasse Ragnar</div>
+            <div class="signature-sub">Thomas Andre &middot; Odd Georg &middot; Rune &middot; Lasse Ragnar</div>
         </div>
     </div>
 
