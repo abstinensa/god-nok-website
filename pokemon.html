@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://pokeapi.co; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Finn din Pokémon 🤾‍♀️</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
@@ -586,7 +588,7 @@
   </header>
 
   <div class="input-section">
-    <input type="text" id="nameInput" placeholder="Skriv inn navnet ditt..." autocomplete="off" />
+    <input type="text" id="nameInput" placeholder="Skriv inn navnet ditt..." autocomplete="off" maxlength="40" />
     <button class="btn btn-find" id="findBtn" onclick="findPokemon()">FINN MIN POKÉMON</button>
   </div>
 
@@ -642,7 +644,7 @@
   <div id="error"></div>
 
   <footer>
-    Data fra <a href="https://pokeapi.co" target="_blank">PokéAPI</a> · god-nok.no
+    Data fra <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a> · god-nok.no
   </footer>
 
 </div>
@@ -713,6 +715,45 @@
   let msgIdx       = 0;
 
   /* ─── Helpers ───────────────────────────────────────────────── */
+  const NAME_MAX = 40;
+
+  function normalizeName(raw) {
+    const name = String(raw || '').replace(/[\u0000-\u001F\u007F]/g, '').trim();
+    if (!name || name.length > NAME_MAX) return '';
+    return name;
+  }
+
+  function safeArtworkUrl(url) {
+    if (typeof url !== 'string' || url.length > 300) return '';
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch (e) {
+      return '';
+    }
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return '';
+    if (parsed.hostname !== 'raw.githubusercontent.com') return '';
+    return parsed.href;
+  }
+
+  function artworkFromPokemon(data) {
+    const candidates = [
+      data && data.sprites && data.sprites.other && data.sprites.other['official-artwork'] && data.sprites.other['official-artwork'].front_default,
+      data && data.sprites && data.sprites.front_default
+    ];
+    for (const candidate of candidates) {
+      const safe = safeArtworkUrl(candidate);
+      if (safe) return safe;
+    }
+    return '';
+  }
+
+  function setArtwork(img, url, alt) {
+    img.alt = typeof alt === 'string' ? alt.slice(0, 80) : '';
+    if (url) img.src = url;
+    else img.removeAttribute('src');
+  }
+
   function hashName(name) {
     const s = name.trim().toLowerCase();
     if (s === 'stine')    return 39;  // Jigglypuff — alltid 🎤
@@ -820,7 +861,7 @@
 
   /* ─── Main flow ─────────────────────────────────────────────── */
   async function findPokemon() {
-    const name = document.getElementById('nameInput').value.trim();
+    const name = normalizeName(document.getElementById('nameInput').value);
     if (!name) { document.getElementById('nameInput').focus(); return; }
 
     currentName = name;
@@ -865,9 +906,7 @@
       await delay(350);
 
       // ── Suspense phase ──
-      const imgSrc = data.sprites?.other?.['official-artwork']?.front_default
-                  || data.sprites?.front_default;
-      silImg.src = imgSrc;
+      setArtwork(silImg, artworkFromPokemon(data), '');
       loading.classList.remove('on');
       suspense.classList.add('on');
 
@@ -925,11 +964,8 @@
     badge.style.color      = LIGHT_TYPES.has(primaryType) ? '#0a0a0f' : '#ffffff';
 
     // Image
-    const src = data.sprites?.other?.['official-artwork']?.front_default
-             || data.sprites?.front_default;
     const img = document.getElementById('pokemonImg');
-    img.src = src;
-    img.alt = data.name;
+    setArtwork(img, artworkFromPokemon(data), data.name);
 
     // Name
     document.getElementById('nameLabel').textContent = `${name}s Pokémon`;
@@ -937,7 +973,7 @@
 
     // Types
     const typesEl = document.getElementById('types');
-    typesEl.innerHTML = '';
+    typesEl.replaceChildren();
     data.types.forEach(t => {
       const b = document.createElement('span');
       b.className        = 'type-badge';
@@ -955,18 +991,36 @@
 
     // Stats
     const statsEl = document.getElementById('stats');
-    statsEl.innerHTML = '';
+    statsEl.replaceChildren();
     data.stats.forEach((s, i) => {
-      const label = STAT_NAMES[s.stat.name] || s.stat.name;
-      const pct   = Math.min(100, (s.base_stat / 200) * 100);
-      statsEl.innerHTML += `
-        <div class="stat-row">
-          <span class="stat-name">${label}</span>
-          <div class="stat-bar-bg">
-            <div class="stat-bar" style="width:${pct}%;animation-delay:${i*0.08}s;background:${typeColor}"></div>
-          </div>
-          <span class="stat-value">${s.base_stat}</span>
-        </div>`;
+      const rawStat = s.stat && typeof s.stat.name === 'string' ? s.stat.name : '';
+      const label = STAT_NAMES[rawStat] || rawStat || 'Stat';
+      const statValue = Number(s.base_stat);
+      const shown = Number.isFinite(statValue) ? String(Math.max(0, Math.min(255, Math.round(statValue)))) : '0';
+      const pct = Number.isFinite(statValue) ? Math.min(100, (statValue / 200) * 100) : 0;
+
+      const row = document.createElement('div');
+      row.className = 'stat-row';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'stat-name';
+      nameEl.textContent = label;
+
+      const barBg = document.createElement('div');
+      barBg.className = 'stat-bar-bg';
+      const bar = document.createElement('div');
+      bar.className = 'stat-bar';
+      bar.style.width = pct + '%';
+      bar.style.animationDelay = (i * 0.08) + 's';
+      bar.style.background = typeColor;
+      barBg.appendChild(bar);
+
+      const valueEl = document.createElement('span');
+      valueEl.className = 'stat-value';
+      valueEl.textContent = shown;
+
+      row.append(nameEl, barBg, valueEl);
+      statsEl.appendChild(row);
     });
   }
 

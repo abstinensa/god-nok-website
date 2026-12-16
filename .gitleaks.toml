@@ -1,0 +1,4 @@
+title = "god-nok-website"
+
+[extend]
+useDefault = true
