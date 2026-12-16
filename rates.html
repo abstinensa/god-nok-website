@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://pokeapi.co; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Styringsrenter i Europa - GOD NOK</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -708,7 +710,7 @@
             </div>
             <div class="search-box">
                 <span class="search-icon">&#128269;</span>
-                <input type="text" id="searchInput" placeholder="Sok etter land..." oninput="handleSearch()">
+                <input type="text" id="searchInput" placeholder="Sok etter land..." maxlength="80" oninput="handleSearch()">
             </div>
         </div>
         <div class="controls-row">
@@ -1198,6 +1200,56 @@
             updateCount(data);
         }
 
+        const ALLOWED_CATEGORIES = { eurozone: true, nordic: true, eu: true, other: true };
+        const ALLOWED_SORTS = {
+            'rate-desc': true,
+            'rate-asc': true,
+            'name-asc': true,
+            'name-desc': true,
+            'change-desc': true,
+            'change-asc': true
+        };
+
+        function textEl(tag, className, text) {
+            const el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined && text !== null) el.textContent = String(text);
+            return el;
+        }
+
+        function formatPercent(value) {
+            const n = Number(value);
+            if (!Number.isFinite(n)) return '\u2013';
+            return n.toFixed(2) + '%';
+        }
+
+        function changePresentation(change) {
+            const n = Number(change);
+            if (!Number.isFinite(n) || n === 0) {
+                return { className: 'neutral', text: 'Uendret' };
+            }
+            const symbol = n > 0 ? '\u25B2' : '\u25BC';
+            return {
+                className: n > 0 ? 'positive' : 'negative',
+                text: symbol + ' ' + Math.abs(n).toFixed(2) + '%'
+            };
+        }
+
+        function categoryTagClass(category) {
+            return ALLOWED_CATEGORIES[category] ? 'tag-' + category : 'tag-other';
+        }
+
+        function detailRow(label, value, muted) {
+            const row = textEl('div', 'detail-row');
+            const valueEl = textEl('span', 'detail-value', value);
+            if (muted) {
+                valueEl.style.fontSize = '0.75rem';
+                valueEl.style.color = 'rgba(255,255,255,0.5)';
+            }
+            row.append(textEl('span', 'detail-label', label), valueEl);
+            return row;
+        }
+
         function renderEurozoneSection() {
             const section = document.getElementById('eurozoneSection');
             const membersGrid = document.getElementById('eurozoneMembers');
@@ -1217,79 +1269,80 @@
                 section.style.display = 'none';
             }
 
-            membersGrid.innerHTML = eurozoneMembers.map(m =>
-                `<div class="member-chip"><span class="flag">${m.flag}</span> ${m.country}</div>`
-            ).join('');
+            membersGrid.replaceChildren();
+            eurozoneMembers.forEach(m => {
+                const chip = textEl('div', 'member-chip');
+                chip.append(textEl('span', 'flag', m.flag), document.createTextNode(' ' + String(m.country || '')));
+                membersGrid.appendChild(chip);
+            });
         }
 
         function renderGrid(data) {
             const grid = document.getElementById('ratesGrid');
-            grid.innerHTML = data.map(r => {
-                const changeClass = r.change > 0 ? 'positive' : r.change < 0 ? 'negative' : 'neutral';
-                const changeSymbol = r.change > 0 ? '\u25B2' : r.change < 0 ? '\u25BC' : '\u25CF';
-                const changeText = r.change !== 0
-                    ? `${changeSymbol} ${Math.abs(r.change).toFixed(2)}%`
-                    : 'Uendret';
-                const tagClass = `tag-${r.category}`;
+            grid.replaceChildren();
+            data.forEach(r => {
+                const change = changePresentation(r.change);
+                const card = textEl('div', 'rate-card');
+                card.appendChild(textEl('span', 'category-tag ' + categoryTagClass(r.category), r.categoryLabel));
 
-                return `
-                    <div class="rate-card">
-                        <span class="category-tag ${tagClass}">${r.categoryLabel}</span>
-                        <div class="rate-header">
-                            <div class="flag">${r.flag}</div>
-                            <div class="country-info">
-                                <h3>${r.country}</h3>
-                                <div class="bank-name">${r.bank}</div>
-                            </div>
-                        </div>
-                        <div class="rate-display">
-                            <div class="rate-value">${r.rate.toFixed(2)}%</div>
-                            <div class="rate-label">Styringsrente</div>
-                            <div class="rate-change ${changeClass}">${changeText}</div>
-                        </div>
-                        <div class="rate-details">
-                            <div class="detail-row">
-                                <span class="detail-label">Forrige rente</span>
-                                <span class="detail-value">${r.previousRate.toFixed(2)}%</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Siste endring</span>
-                                <span class="detail-value">${r.lastChange}</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Neste mote</span>
-                                <span class="detail-value">${r.nextMeeting}</span>
-                            </div>
-                            ${r.notes ? `<div class="detail-row"><span class="detail-label">Merknad</span><span class="detail-value" style="font-size:0.75rem;color:rgba(255,255,255,0.5);">${r.notes}</span></div>` : ''}
-                        </div>
-                    </div>`;
-            }).join('');
+                const header = textEl('div', 'rate-header');
+                const info = textEl('div', 'country-info');
+                info.append(textEl('h3', '', r.country), textEl('div', 'bank-name', r.bank));
+                header.append(textEl('div', 'flag', r.flag), info);
+
+                const display = textEl('div', 'rate-display');
+                display.append(
+                    textEl('div', 'rate-value', formatPercent(r.rate)),
+                    textEl('div', 'rate-label', 'Styringsrente'),
+                    textEl('div', 'rate-change ' + change.className, change.text)
+                );
+
+                const details = textEl('div', 'rate-details');
+                details.append(
+                    detailRow('Forrige rente', formatPercent(r.previousRate)),
+                    detailRow('Siste endring', r.lastChange),
+                    detailRow('Neste mote', r.nextMeeting)
+                );
+                if (r.notes) details.appendChild(detailRow('Merknad', r.notes, true));
+
+                card.append(header, display, details);
+                grid.appendChild(card);
+            });
         }
 
         function renderTable(data) {
             const tbody = document.getElementById('ratesTableBody');
-            tbody.innerHTML = data.map(r => {
-                const changeClass = r.change > 0 ? 'positive' : r.change < 0 ? 'negative' : 'neutral';
-                const changeSymbol = r.change > 0 ? '\u25B2' : r.change < 0 ? '\u25BC' : '\u25CF';
-                const changeText = r.change !== 0
-                    ? `${changeSymbol} ${Math.abs(r.change).toFixed(2)}%`
-                    : 'Uendret';
-                const tagClass = `tag-${r.category}`;
+            tbody.replaceChildren();
+            data.forEach(r => {
+                const change = changePresentation(r.change);
+                const tr = document.createElement('tr');
 
-                return `<tr>
-                    <td>
-                        <span class="table-flag">${r.flag}</span>
-                        <span class="table-country">${r.country}</span>
-                        <span class="table-bank">${r.bank}</span>
-                    </td>
-                    <td><span class="table-rate">${r.rate.toFixed(2)}%</span></td>
-                    <td><span class="table-change ${changeClass}">${changeText}</span></td>
-                    <td>${r.previousRate.toFixed(2)}%</td>
-                    <td>${r.lastChange}</td>
-                    <td>${r.nextMeeting}</td>
-                    <td><span class="table-tag ${tagClass}">${r.categoryLabel}</span></td>
-                </tr>`;
-            }).join('');
+                const countryCell = document.createElement('td');
+                countryCell.append(
+                    textEl('span', 'table-flag', r.flag),
+                    textEl('span', 'table-country', r.country),
+                    textEl('span', 'table-bank', r.bank)
+                );
+
+                const rateCell = document.createElement('td');
+                rateCell.appendChild(textEl('span', 'table-rate', formatPercent(r.rate)));
+
+                const changeCell = document.createElement('td');
+                changeCell.appendChild(textEl('span', 'table-change ' + change.className, change.text));
+
+                tr.append(
+                    countryCell,
+                    rateCell,
+                    changeCell,
+                    textEl('td', '', formatPercent(r.previousRate)),
+                    textEl('td', '', r.lastChange),
+                    textEl('td', '', r.nextMeeting)
+                );
+                const tagCell = document.createElement('td');
+                tagCell.appendChild(textEl('span', 'table-tag ' + categoryTagClass(r.category), r.categoryLabel));
+                tr.appendChild(tagCell);
+                tbody.appendChild(tr);
+            });
         }
 
         function updateStats(data) {
@@ -1326,6 +1379,8 @@
         // ========================================
 
         function filterRates(category, btn) {
+            if (category !== 'all' && !ALLOWED_CATEGORIES[category]) return;
+            if (!btn || !btn.classList) return;
             currentFilter = category;
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1333,16 +1388,18 @@
         }
 
         function handleSearch() {
-            searchQuery = document.getElementById('searchInput').value.trim();
+            searchQuery = document.getElementById('searchInput').value.trim().slice(0, 80);
             renderAll();
         }
 
         function handleSort() {
-            currentSort = document.getElementById('sortSelect').value;
+            const next = document.getElementById('sortSelect').value;
+            currentSort = ALLOWED_SORTS[next] ? next : 'rate-desc';
             renderAll();
         }
 
         function setView(view) {
+            if (view !== 'grid' && view !== 'table') return;
             currentView = view;
             const grid = document.getElementById('ratesGrid');
             const table = document.getElementById('ratesTable');

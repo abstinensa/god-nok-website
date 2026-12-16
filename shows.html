@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://pokeapi.co; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>GOD NOK - Official Site</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -934,11 +936,12 @@
         <h2 class="section-title" style="margin-bottom: 3rem;">Latest</h2>
         <div style="max-width: 500px; margin: 0 auto;">
             <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden; border: 3px solid var(--primary); box-shadow: 0 20px 60px rgba(255,51,102,0.4);">
-                <iframe 
+                <iframe
                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                    src="https://www.youtube.com/embed/XRqYzoklr8A" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    src="https://www.youtube-nocookie.com/embed/XRqYzoklr8A"
+                    title="God Nok - Latest Short"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
             </div>
@@ -1014,11 +1017,12 @@
         <h2 class="section-title">Video</h2>
         <div style="max-width: 1200px; margin: 0 auto;">
             <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 3px solid var(--primary); box-shadow: 0 20px 60px rgba(255,51,102,0.3);">
-                <iframe 
+                <iframe
                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                    src="https://www.youtube.com/embed/9GEv1E-_gFM" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    src="https://www.youtube-nocookie.com/embed/9GEv1E-_gFM"
+                    title="God Nok - Official Music Video"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
             </div>
@@ -1157,9 +1161,9 @@
             <div class="newsletter">
                 <h3>Newsletter</h3>
                 <p>Få de siste nyhetene og eksklusivt innhold.</p>
-                <form class="newsletter-form" onsubmit="return false;">
-                    <input type="email" placeholder="Din e-post" required>
-                    <button type="submit">Subscribe</button>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Din e-post" maxlength="254" autocomplete="email" inputmode="email">
+                    <button type="button">Subscribe</button>
                 </form>
             </div>
         </div>
@@ -1218,11 +1222,16 @@
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
+                const href = this.getAttribute('href') || '';
+                if (href === '#') {
+                    e.preventDefault();
+                    return;
                 }
+                if (!/^#[A-Za-z][\w-]*$/.test(href)) return;
+                const target = document.getElementById(href.slice(1));
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
             });
         });
     </script>
